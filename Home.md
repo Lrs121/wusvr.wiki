@@ -1,1 +1,1 @@
-Welcome to the update-server-server-sync wiki!
+Welcome to the server-server-update-sync wiki!
