@@ -15,6 +15,10 @@
 
 `upsync.exe sync-updates --classification-filter ebfc1fc5-71a4-4f7b-9aca-3b9a503104a0  --product-filter 8570b1a2-0551-42c8-a3e7-d3783c3d36d4`
 
+4. Sync content for all drivers in "windows 10 1803 and later". Note: The size of this download is very large, further filters can be used to further filter content.
+
+`upsync.exe sync-content --classification-filter ebfc1fc5-71a4-4f7b-9aca-3b9a503104a0  --product-filter 8570b1a2-0551-42c8-a3e7-d3783c3d36d4`
+
 ## Export a driver to WSUS
 
 1. List all driver updates with "surface firmware" in title
