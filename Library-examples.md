@@ -43,3 +43,20 @@ updatesToExport.AddRange(localRepo.Updates.Drivers.Where(driver => driver.MatchT
 // Export to a WSUS compatible format
 localRepo.Export(updatesToExport, "export.cab", Repository.ExportFormat.WSUS_2016);
 ```
+
+### Download update content
+
+```
+// Open a repository that was previously sync'ed with the desired updates
+var localRepo = Repository.FromDirectory(
+                    Environment.CurrentDirectory,
+                    Repository.RepositoryOpenMode.OpenExisting);
+
+// Get all the updates that have downloadable content
+var updatesWithContent = localRepo.Updates.Updates.Values.OfType<IUpdateWithFiles();
+if (updatesWithContent.Count() > 0)
+{
+    // Download the first update that has content
+    localRepo.DownloadUpdateContent(updatesWithContent.First());
+}
+```
