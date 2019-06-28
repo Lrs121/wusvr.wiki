@@ -21,6 +21,9 @@ Sync updates metadata from an upstream server to a local repository.
 
     --title-filter          : Limit content sync to just updates that match this title (partial match).
                               Works on content sync only.
+
+## "sync-content"
+Sync's update content (files). You must sync metadata for an update using 'sync-updates' before content can be sync'ed for it. The command line options are identical with 'sync-updates'.
                               
 ## "query":
 Query updates, classifications, products, etc. in a local repository.
