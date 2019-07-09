@@ -58,6 +58,12 @@ Query updates, classifications, products, etc. in a local repository.
                               title (partial match)
 
     --skip-superseded       : Filter out updates that have been superseded.
+
+    --count-only            : Count matched updates but do not display update information
+
+    --extended-metadata     : Query extended update metadata
+
+    --first                 : Display first x updates only
                         
 ## "export"
 Export updates from a local repository (for importing in a WSUS instance)
@@ -77,6 +83,27 @@ Export updates from a local repository (for importing in a WSUS instance)
     --id-filter             : Filter to a list of update IDs, separated by '+'
 
     --title-filter          : Export updates that match this title
+
+## "run-upstream-server"
+Run an upstream update server. Serves updates to downstream WSUS servers.
+
+    --repo-path             : The repository to serve updates from
+                              If not provided, the current directory is assumed. 
+
+    --endpoint              : The host name or IP address to bind to.
+                              If not provided, localhost is used.
+
+    --port                  : The port to bind the server to.
+                              If not provided, defaults to 32150
+
+    --product-filter        : Filter updates served by a list of product IDs, separated by '+'
+                              
+    --classification-filter : Filter updates served by a list of classification IDs, separated by '+'
+
+    --id-filter             : Filter updates served to a list of update IDs, separated by '+'
+
+    --title-filter          : Serve only updates that match this title
+
     
 ## "init"
 Initialize a local repository
