@@ -19,6 +19,13 @@
 
 `upsync.exe sync-content --classification-filter ebfc1fc5-71a4-4f7b-9aca-3b9a503104a0  --product-filter 8570b1a2-0551-42c8-a3e7-d3783c3d36d4`
 
+## Serve updates to downstream WSUS servers
+1. Assuming the above example was followed, run this command to serve "windows 10 1803 and later" drivers to a downstream WSUS server:
+
+`upsync.exe run-upstream-server --classification-filter ebfc1fc5-71a4-4f7b-9aca-3b9a503104a0 --product-filter 8570b1a2-0551-42c8-a3e7-d3783c3d36d4 --endpoint localhost --port 8080`
+
+2. Configure the WSUS server to get updates from http://<span></span>localhost:8080
+
 ## Export a driver to WSUS
 
 1. List all driver updates with "surface firmware" in title
