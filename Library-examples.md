@@ -1,62 +1,55 @@
 ### Cache metadata locally to enable delta syncs
 ```
-var server = new UpstreamServerClient(Endpoint.Default);
-var categories = await server.GetCategories();
-
 // Create a repository for updates in the current directory
-var localRepository = Repository.FromDirectory(Environment.CurrentDirectory);
+var localRepository = FileSystemRepository.Init(Environment.CurrentDirectory, Endpoint.Default.URI);
+
+var server = new UpstreamServerClient(localRepository);
+var categories = await server.GetCategories();
 
 // Save the categories retrieved
 localRepository.MergeQueryResult(categories);
-
-// Optionally, cache the access token and server configuration as well
-localRepository.CacheAccessToken(server.AccessToken);
-localRepository.CacheServiceConfiguration(server.ConfigData);
 ```
 
 ### Use cached data in queries
 ```
-var localRepository = Repository.FromDirectory(Environment.CurrentDirectory);
+// Open an existing repository
+var localRepository = FileSystemRepository.Open(Environment.CurrentDirectory);
 
-// Create a client with cached configuration data
-var server = new UpstreamServerClient(
-                Endpoint.Default,
-                localRepository.GetServiceConfiguration(),
-                localRepository.GetAccessToken());
+// Create a client with cached configuration data from the local repository
+var server = new UpstreamServerClient(localRepository);
 
 // Query categories, using cached values as a baseline to speed up the operation
-var categories = await server.GetCategories(localRepository.Categories);
+var categories = await server.GetCategories();
 ```
 
 ### Export select updates to a WSUS compatible format:
 ```
 // Open a repository that was previously sync'ed with the desired updates
-var localRepo = Repository.FromDirectory(
-                    Environment.CurrentDirectory,
-                    Repository.RepositoryOpenMode.OpenExisting);
+var localRepo = FileSystemRepository.Open(Environment.CurrentDirectory);
 
-// Gather all driver updates that have "Surface firmware" in their title
-string[] surfaceKeywords = new string[] { "Surface firmware" };
-var updatesToExport = new List<MicrosoftUpdate>();
-updatesToExport.AddRange(localRepo.Updates.Drivers.Where(driver => driver.MatchTitle(surfaceKeywords)));
-
-// Export to a WSUS compatible format
-localRepo.Export(updatesToExport, "export.cab", Repository.ExportFormat.WSUS_2016);
+// Export all updates that have "Surface firmware" in their title to a WSUS compatible format
+localRepo.Export(
+    new RepositoryFilter() { TitleFilter = "Surface firmware" },
+    "export.cab",
+    RepoExportFormat.WSUS_2016);
 ```
 
 ### Download update content
 
 ```
 // Open a repository that was previously sync'ed with the desired updates
-var localRepo = Repository.FromDirectory(
-                    Environment.CurrentDirectory,
-                    Repository.RepositoryOpenMode.OpenExisting);
+var localRepo = FileSystemRepository.Open(Environment.CurrentDirectory);
 
 // Get all the updates that have downloadable content
-var updatesWithContent = localRepo.Updates.Updates.Values.OfType<IUpdateWithFiles();
+var updatesWithContent = localRepo.GetUpdates(UpdateRetrievalMode.Basic).OfType<IUpdateWithFiles>();
 if (updatesWithContent.Count() > 0)
 {
+    // Get update extended metadata for the first update
+    var updateToDownload = localRepo.GetUpdate(
+        (updatesWithContent.First() as Update).Identity,
+        UpdateRetrievalMode.Extended);
+
     // Download the first update that has content
-    localRepo.DownloadUpdateContent(updatesWithContent.First());
+    localRepo.DownloadUpdateContent(updateToDownload as IUpdateWithFiles);
 }
 ```
