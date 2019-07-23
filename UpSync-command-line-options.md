@@ -110,6 +110,14 @@ Initialize a local repository
 
     --repo-path             : Directory where to initialize a new updates repository.
                               If not provided, the repository is initialized in the current directory.
+
+    --account-name          : Account name to use when authenticating with the upstream server.
+                              If not provided, a random GUID is used.
+                              The official Microsoft upstream server allows any account name.
+    
+    --account-guid          : Account GUID to use when authenticating with the upstream server.
+                              If not provided, a random GUID is used.
+                              The official Microsoft upstream server allows any account GUID.
                               
 ## "delete"
 Delete a local repository
