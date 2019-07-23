@@ -106,7 +106,7 @@ Run an upstream update server. Serves updates to downstream WSUS servers.
 
     
 ## "init"
-Initialize a local repository
+Initializes a local repository or updates settings for an existing repository.
 
     --repo-path             : Directory where to initialize a new updates repository.
                               If not provided, the repository is initialized in the current directory.
