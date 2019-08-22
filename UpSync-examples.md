@@ -1,3 +1,5 @@
+### Get the upsync tool from [https://github.com/microsoft/update-server-server-sync/releases](https://github.com/microsoft/update-server-server-sync/releases)
+
 ##  Fetch categories
 
 `upsync.exe pre-fetch --master --destination master.zip`
