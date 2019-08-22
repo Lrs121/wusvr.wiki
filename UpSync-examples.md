@@ -1,40 +1,48 @@
-## Initialize a local updates repository and sync categories
+##  Fetch categories
 
-`upsync.exe sync-categories`
+`upsync.exe pre-fetch --master --destination master.zip`
+
+master.zip is a baseline containing categories.
 
 ## Sync drivers for windows 10 1803 or later
-1. Get all classification that contain "drivers" in the title
+1. Make a copy of master.zip that will be the baseline for the filtered fetch operation
 
-`upsync.exe query --classifications --title-filter "driver"`
+`copy master.zip master-drivers-1803.zip`
 
-2. Get all products that contain "windows 10 1803" in the title
+1. Print all classifications that contain "drivers" in the title
 
-`upsync.exe query --products --title-filter "windows 10 1803"`
+`upsync.exe query --classifications --title-filter "driver" --source master-drivers-1803`
 
-3. Sync all drivers for windows 10 1803 and later. The IDs were obtained from the commands above.
+2. Print all products that contain "windows 10 1803" in the title
 
-`upsync.exe sync-updates --classification-filter ebfc1fc5-71a4-4f7b-9aca-3b9a503104a0  --product-filter 8570b1a2-0551-42c8-a3e7-d3783c3d36d4`
+`upsync.exe query --products --title-filter "windows 10 1803" --source master-drivers-1803`
 
-4. Sync content for all drivers in "windows 10 1803 and later". Note: The size of this download is very large, further filters can be used to further filter content.
+3. Fetch all driver updates metadata for windows 10 1803 and later. The IDs were obtained from the commands above.
 
-`upsync.exe sync-content --classification-filter ebfc1fc5-71a4-4f7b-9aca-3b9a503104a0  --product-filter 8570b1a2-0551-42c8-a3e7-d3783c3d36d4`
+`upsync.exe fetch --classification-filter ebfc1fc5-71a4-4f7b-9aca-3b9a503104a0  --product-filter 8570b1a2-0551-42c8-a3e7-d3783c3d36d4 --baseline master-drivers-1803.zip`
+
+The result is written to master-drivers-1803-1.zip. This file is the new baseline.
+
+4. Sync content for all drivers in "windows 10 1803 and later". Note: The size of this download is very large, further filters can be used to filter content.
+
+`upsync.exe fetch-content --classification-filter ebfc1fc5-71a4-4f7b-9aca-3b9a503104a0  --product-filter 8570b1a2-0551-42c8-a3e7-d3783c3d36d4 --metadata-source master-drivers-1803-1.zip --destination .\`
 
 ## Serve updates to downstream WSUS servers
-1. Assuming the above example was followed, run this command to serve "windows 10 1803 and later" drivers to a downstream WSUS server:
+1. Get a default server configuration file from the official upstream server
 
-`upsync.exe run-upstream-server --classification-filter ebfc1fc5-71a4-4f7b-9aca-3b9a503104a0 --product-filter 8570b1a2-0551-42c8-a3e7-d3783c3d36d4 --endpoint localhost --port 8080`
+`upsync.exe fetch-config --destination server-config.json`
 
-2. Configure the WSUS server to get updates from http://<span></span>localhost:8080
+2. Serve "windows 10 1803 and later" drivers to a downstream WSUS server:
+
+`upsync.exe run-upstream-server --endpoint localhost --port 8080 --metadata-source master-drivers-1803-1.zip --content-source .\ --service-config server-config.json`
+
+3. Configure the WSUS server to get updates from http://<span></span>localhost:8080
 
 ## Export a driver to WSUS
 
-1. List all driver updates with "surface firmware" in title
+1. Export all driver updates with "surface firmware" in title
 
-`upsync.exe query --drivers --title-filter "surface firmware"`
-
-2. Export the surface firmware driver from above. Content is not exported, just metadata
-
-`upsync.exe export --drivers --export-file export.cab --id-filter eb30e465-42b7-4cac-bee3-4d4336eb518c`
+`upsync.exe export --drivers --export-file export.cab --title-filter "surface firmware" --source master-drivers-1803-1.zip`
 
 3. Copy export.cab to a WSUS server
 
