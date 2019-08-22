@@ -42,7 +42,7 @@ The result is written to master-drivers-1803-1.zip. This file is the new baselin
 
 1. Export all driver updates with "surface firmware" in title
 
-`upsync.exe export --drivers --export-file export.cab --title-filter "surface firmware" --source master-drivers-1803-1.zip`
+`upsync.exe export --export-file export.cab --title-filter "surface firmware" --source master-drivers-1803-1.zip --server-config server-config.json`
 
 3. Copy export.cab to a WSUS server
 
