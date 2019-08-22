@@ -1,25 +1,44 @@
-## "sync-categories"
-Sync categories from an upstream server to a local repository. Must be run before sync'ing updates
+## "pre-fetch"
+Fetch categories from an upstream server and save them locally to a metadata source file. Must be run before fetching updates.
 
-    --repo-path    : Directory where to save the result.
-                     If not provided, the results are saved in the current directory.
+The upstream server endpoint is saved in the resulting file.
+
+    --master      : Fetch categories from the official Microsoft upstream server.
+
+    --endpoint    : Upstream server endpoint from where to sync categories.
+                    If not provided, --master is implied.
+
+    --destination : Destination file where to write the resulting metadata source file.
+                    If not set, a file name will be auto-generated in the current directory.
                              
-## "sync-updates"
-Sync updates metadata from an upstream server to a local repository.
+## "fetch"
+Fetch update metadata from an upstream server and save it to a metadata source file.
 
-    --repo-path             : Directory where to save the result.
-                              If not provided, the results are saved in the current directory.
+    --baseline              : Required. An updates metadata source file that is the baseline.
+                              For the first fetch, the baseline is the result of a pre-fetch operation.
 
     --product-filter        : Limit syncs to a list of product IDs, separated by '+'
-                              Works on both metadata and content syncs.
+                              Effective only if the baseline is the result of a pre-fetch operation.
 
     --classification-filter : Limit updates syncs to a list of classification IDs, separated by '+'
+                              Effective only if the baseline is the result of a pre-fetch operation.
 
-## "sync-content"
-Sync's update content (files). You must sync metadata for an update using 'sync-updates' before content can be sync'ed for it.
+**Notes**
 
-    --repo-path             : Directory where to save the result.
-                              If not provided, the results are saved in the current directory.
+The upstream server endpoint is read from the baseline file.
+
+Filters can be specified if the baseline used is the result of a pre-fetch - which does not contain any filters yet. If the baseline already contains a filter, the command line filters are ignored.
+
+The fetch is incremental on the baseline source provided. The name of the resulting file is based on the name of the baseline file. If the baseline is master.zip,  subsequent incremental files are automatically named master-1.zip, master-2.zip, etc. 
+
+Since these files are incremental changes from a baseline, lower versioned sources must exist when opening a higher versioned source. If renaming a file, all files in an incremental chain must be renamed, while keeping the version part of the name intact.
+
+## "fetch-content"
+Download update content. You must fetch metadata for an update before downloading content for it.
+
+    --metadata-source       : The metadata source to use for update look-ups.
+
+    --destination           : Destination directory where to save content.    
 
     --product-filter        : Limit syncs to a list of product IDs, separated by '+'
 
@@ -29,12 +48,18 @@ Sync's update content (files). You must sync metadata for an update using 'sync-
                               '+' separated list of ids (GUID)
 
     --title-filter          : Limit content sync to just updates that match this title (partial match).
+
+    --skip-superseded       : Do not download content for superseded updates.
+
+## "status"
+Print status information about a metadata source: upstream server source, filters used, timestamp of last sync, etc.
+
+    --source                : The metadata source to get status for.
                               
 ## "query":
 Query updates, classifications, products, etc. in a local repository.
 
-    --repo-path             : Query updates from the repo located at this path.
-                              If not provided, the current directory is assumed.
+    --source                : The metadata source to query
 
     --products              : Limit the query to products metadata
 
@@ -42,11 +67,13 @@ Query updates, classifications, products, etc. in a local repository.
 
     --detectoids            : Limit the query to detectoids
 
-    --configuration         : Print server configuration.
-
     --updates               : Limit the action to just update metadata (drivers or software updates)
-    
-    --drivers               : Limit the query to drivers
+
+    --files                 : Query files.
+                              When using this switch, only the id-filter and file-hash filters can be used.
+
+    --file-hash             : The hash of the file to look up.
+                              Provide the hex string representation of the hash.
 
     --product-filter        : Filter by a list of product IDs, separated by '+'
                               
@@ -61,15 +88,12 @@ Query updates, classifications, products, etc. in a local repository.
 
     --count-only            : Count matched updates but do not display update information
 
-    --extended-metadata     : Query extended update metadata
-
     --first                 : Display first x updates only
                         
 ## "export"
 Export updates from a local repository (for importing in a WSUS instance)
 
-    --repo-path            : The repository to export from.
-                             If not provided, the current directory is assumed. 
+    --source                : The metadata source for export
     
     --export-file           : The file to export updates to. You can use wusutil.exe on a WSUS server to import updates
                               from this file.
@@ -87,8 +111,7 @@ Export updates from a local repository (for importing in a WSUS instance)
 ## "run-upstream-server"
 Run an upstream update server. Serves updates to downstream WSUS servers.
 
-    --repo-path             : The repository to serve updates from
-                              If not provided, the current directory is assumed. 
+    --source                : The metadata source to server updates from.
 
     --endpoint              : The host name or IP address to bind to.
                               If not provided, localhost is used.
@@ -103,25 +126,3 @@ Run an upstream update server. Serves updates to downstream WSUS servers.
     --id-filter             : Filter updates served to a list of update IDs, separated by '+'
 
     --title-filter          : Serve only updates that match this title
-
-    
-## "init"
-Initializes a local repository or updates settings for an existing repository.
-
-    --repo-path             : Directory where to initialize a new updates repository.
-                              If not provided, the repository is initialized in the current directory.
-
-    --account-name          : Account name to use when authenticating with the upstream server.
-                              If not provided, a random GUID is used.
-                              The official Microsoft upstream server allows any account name.
-    
-    --account-guid          : Account GUID to use when authenticating with the upstream server.
-                              If not provided, a random GUID is used.
-                              The official Microsoft upstream server allows any account GUID.
-                              
-## "delete"
-Delete a local repository
-
-    --repo-path             : The path to the updates repository to delete.
-                              If not provided, the current directory is assumed.
-
