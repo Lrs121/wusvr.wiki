@@ -13,11 +13,11 @@ master.zip is a baseline containing categories.
 
 1. Print all classifications that contain "drivers" in the title
 
-`upsync.exe query --classifications --title-filter "driver" --source master-drivers-1803`
+`upsync.exe query --classifications --title-filter "driver" --source master-drivers-1803.zip`
 
 2. Print all products that contain "windows 10 1803" in the title
 
-`upsync.exe query --products --title-filter "windows 10 1803" --source master-drivers-1803`
+`upsync.exe query --products --title-filter "windows 10 1803" --source master-drivers-1803.zip`
 
 3. Fetch all driver updates metadata for windows 10 1803 and later. The IDs were obtained from the commands above.
 
