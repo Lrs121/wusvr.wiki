@@ -51,6 +51,10 @@ Download update content. You must fetch metadata for an update before downloadin
 
     --skip-superseded       : Do not download content for superseded updates.
 
+    --hwid-filter           : Limit content sync to driver updates that target this device hardware id
+
+    --computer-hwid-filter  : Limit content sync to driver updates that target this computer hardware id
+
 ## "status"
 Print status information about a metadata source: upstream server source, filters used, timestamp of last sync, etc.
 
@@ -89,6 +93,10 @@ Query updates, classifications, products, etc. in a local repository.
     --count-only            : Count matched updates but do not display update information
 
     --first                 : Display first x updates only
+
+    --hwid-filter           : Filter to driver updates that target this device hardware id
+
+    --computer-hwid-filter  : Filter to driver updates that target this computer hardware id
                         
 ## "export"
 Export updates from a local repository (for importing in a WSUS instance)
@@ -108,10 +116,14 @@ Export updates from a local repository (for importing in a WSUS instance)
 
     --title-filter          : Export updates that match this title
 
+    --hwid-filter           : Export only driver updates that target this device hardware id
+
+    --computer-hwid-filter  : Export only driver updates that target this computer hardware id
+
 ## "run-upstream-server"
 Run an upstream update server. Serves updates to downstream WSUS servers.
 
-    --source                : The metadata source to server updates from.
+    --source                : The metadata source to serve updates from.
 
     --endpoint              : The host name or IP address to bind to.
                               If not provided, localhost is used.
@@ -126,3 +138,24 @@ Run an upstream update server. Serves updates to downstream WSUS servers.
     --id-filter             : Filter updates served to a list of update IDs, separated by '+'
 
     --title-filter          : Serve only updates that match this title
+
+    --hwid-filter           : Serve only driver updates that target this device hardware id
+
+    --computer-hwid-filter  : Serve only driver updates that target this computer hardware id
+
+## "match-driver"
+Finds the best driver that matches a device by ID (and optionally a computer hardware ID) based on installed prerequisites.
+
+This command is unwieldy since it requires a list of installed pre-requisites. To match on hardware ID and computer hardware ID without prerequisites, use the "query" command with --hwid-filter and --computer-hwid-filter options.
+
+    --source                  : The metadata source to match drivers from.
+
+    --hwid                    : The list of hardware IDs to match, in specific to generic order.
+                                List of hardware IDs separated by '+' 
+
+    --computer-hwid           : The list of computer hardware IDs to match, in specific to generic order
+                                List of computer hardware IDs (GUID) separated by '+'
+
+    --installed-prerequisites : List of installed prerequisites (GUIDs).
+                                Each driver update has prerequisites that determine if its applicable
+                                to a system. This list is used to check these prerequisites.
