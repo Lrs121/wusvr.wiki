@@ -25,9 +25,14 @@ master.zip is a baseline containing categories.
 
 The result is written to master-drivers-1803-1.zip. This file is the new baseline.
 
-4. Sync content for all drivers in "windows 10 1803 and later". Note: The size of this download is very large, further filters can be used to filter content.
+## View driver metadata and sync driver content
+1. List drivers that match the hardware ID "intelaudio\func_01&ven_10ec&dev_0294&subsys_10431481"
 
-`upsync.exe fetch-content --classification-filter ebfc1fc5-71a4-4f7b-9aca-3b9a503104a0  --product-filter 8570b1a2-0551-42c8-a3e7-d3783c3d36d4 --metadata-source master-drivers-1803-1.zip --destination .\`
+`upsync.exe query --updates --source master-drivers-1803-1.zip --hwid-filter "intelaudio\func_01&ven_10ec&dev_0294&subsys_10431481"`
+
+2. Sync content for drivers in "windows 10 1803 and later" that match the hardware ID "intelaudio\func_01&ven_10ec&dev_0294&subsys_10431481"
+
+`upsync.exe fetch-content --metadata-source master-drivers-1803-1.zip --hwid-filter "intelaudio\func_01&ven_10ec&dev_0294&subsys_10431481" --destination .\`
 
 ## Serve updates to downstream WSUS servers
 1. Get a default server configuration file from the official upstream server
