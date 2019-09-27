@@ -55,6 +55,9 @@ Download update content. You must fetch metadata for an update before downloadin
 
     --computer-hwid-filter  : Limit content sync to driver updates that target this computer hardware id
 
+    --kbarticle-filter      : Content sync only updates that match any of the KBArticles on this list.
+                              Numbers only, '+' separated
+
 ## "status"
 Print status information about a metadata source: upstream server source, filters used, timestamp of last sync, etc.
 
@@ -97,6 +100,9 @@ Query updates, classifications, products, etc. in a local repository.
     --hwid-filter           : Filter to driver updates that target this device hardware id
 
     --computer-hwid-filter  : Filter to driver updates that target this computer hardware id
+
+    --kbarticle-filter      : Filter to software updates that match any KBArticle in this list
+                              Numbers only, '+' separated
                         
 ## "export"
 Export updates from a local repository (for importing in a WSUS instance)
@@ -120,6 +126,9 @@ Export updates from a local repository (for importing in a WSUS instance)
 
     --computer-hwid-filter  : Export only driver updates that target this computer hardware id
 
+    --kbarticle-filter      : Filter by a list of KBArticles
+                              Numbers only, '+' separated
+
 ## "run-upstream-server"
 Run an upstream update server. Serves updates to downstream WSUS servers.
 
@@ -142,6 +151,9 @@ Run an upstream update server. Serves updates to downstream WSUS servers.
     --hwid-filter           : Serve only driver updates that target this device hardware id
 
     --computer-hwid-filter  : Serve only driver updates that target this computer hardware id
+
+    --kbarticle-filter      : Serve only updates that have a KBArticle in this list.
+                              Numbers only, '+' separated
 
 ## "match-driver"
 Finds the best driver that matches a device by ID (and optionally a computer hardware ID) based on installed prerequisites.
