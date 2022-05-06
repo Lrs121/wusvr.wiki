@@ -43,3 +43,13 @@
 3. Serve updates from your local stores:
 
 `upsync run-update-server --metadata-store-path .\store --content-source .\content --endpoint localhost --port 40080`
+
+## Export updates from the local store to WSUS format
+
+1. Sync some update metadata to a local store
+
+2. Export using UpSync
+
+`upsync.exe export --export-file export.cab --title-filter "cumulative" --store-path ./store --server-config upstream-server-config.json`
+
+Note: a default configuration file, "upstream-server-config.json" is available in the UpSync directory.
