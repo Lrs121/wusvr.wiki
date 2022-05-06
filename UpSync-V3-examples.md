@@ -53,3 +53,5 @@
 `upsync.exe export --export-file export.cab --title-filter "cumulative" --store-path ./store --server-config upstream-server-config.json`
 
 Note: a default configuration file, "upstream-server-config.json" is available in the UpSync directory.
+
+3. Follow WSUS instructions on how to import the updates from the export file generated above.
