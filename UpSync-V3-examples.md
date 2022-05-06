@@ -4,7 +4,7 @@
 
 `upsync pre-fetch --store-path .\store`
 
-## Sync security updates for Windows 11.
+## Sync security updates for Windows 11
 
 1. Print "Security Updates" classification to get its ID
 
