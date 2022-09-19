@@ -18,11 +18,15 @@
 
 `upsync.exe fetch --classification-filter 0fa1201d-4330-4fa8-8ae9-b877473b6441 --product-filter 72e7624a-5b00-45d2-b92f-e561c0a6a160 --store-path .\store`
 
-4. View update metadata
+4. Query and view update metadata
 
 `upsync.exe query --title-filter "cumulative" --store-path .\store --package-type microsoft-update`
 
-5. Sync update content
+5. Query and export update metadata to JSON
+
+`upsync.exe query --title-filter "cumulative" --store-path .\store --package-type microsoft-update --json-out-path query-results.json`
+
+6. Sync update content
 
 `upsync fetch-content --metadata-store-path .\store --content-store-path .\content --classification-filter 0fa1201d-4330-4fa8-8ae9-b877473b6441 --skip-superseded`
 
